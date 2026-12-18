@@ -36,4 +36,4 @@ Copy `.env.example` to `.env` to wire live AI & ML endpoints (built-in determini
 ```env
 VITE_GEMINI_API_KEY=
 VITE_FORM_API_URL=
-```
+```(Demo Site)
