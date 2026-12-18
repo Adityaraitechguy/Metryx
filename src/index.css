@@ -1,0 +1,254 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* ============================================================
+     LIGHT MODE (:root — Crisp Editorial Studio)
+     ============================================================ */
+  :root {
+    color-scheme: light;
+    --bg-primary: #f7f8f6;
+    --bg-surface: #ffffff;
+    --bg-surface-hover: #eff2ee;
+    --bg-elevated-pill: rgba(255, 255, 255, 0.84);
+    --border-subtle: rgba(15, 23, 20, 0.1);
+    --border-strong: rgba(15, 23, 20, 0.18);
+    --text-primary: #121614;
+    --text-secondary: #5b6560;
+    --accent: #2a7f5e;
+    --accent-hover: #21664b;
+    --accent-soft: rgba(42, 127, 94, 0.1);
+    --accent-border: rgba(42, 127, 94, 0.38);
+    --accent-bar: rgba(42, 127, 94, 0.65);
+    --accent-foreground: #ffffff;
+    --danger: #c84b55;
+    --danger-soft: rgba(200, 75, 85, 0.1);
+    --danger-border: rgba(200, 75, 85, 0.42);
+    --danger-bar: rgba(200, 75, 85, 0.58);
+    --danger-foreground: #ffffff;
+    --footer-bg: #dcece4;
+    --footer-text: #121614;
+    --footer-muted: rgba(18, 22, 20, 0.65);
+    --footer-border: rgba(18, 22, 20, 0.14);
+    --footer-watermark: rgba(18, 22, 20, 0.08);
+    --watermark-hero: rgba(18, 22, 20, 0.07);
+    --outline-stroke: rgba(18, 22, 20, 0.18);
+    --ring-track: rgba(15, 23, 20, 0.1);
+    --shadow-card: 0 1px 3px rgba(15, 23, 20, 0.05), 0 6px 20px rgba(15, 23, 20, 0.03);
+    --shadow-nav: 0 10px 30px rgba(15, 23, 20, 0.08);
+    --media-scrim: rgba(12, 14, 16, 0.62);
+    --media-chip-bg: rgba(12, 14, 16, 0.78);
+    --media-chip-text: #f2f4f5;
+    --scrollbar-track: #f7f8f6;
+    --scrollbar-thumb: rgba(18, 22, 20, 0.18);
+  }
+
+  /* ============================================================
+     DARK MODE (.dark — Softened Obsidian, zero eye strain)
+     ============================================================ */
+  .dark {
+    color-scheme: dark;
+    --bg-primary: #0c0e10;
+    --bg-surface: #14171a;
+    --bg-surface-hover: #1b2024;
+    --bg-elevated-pill: rgba(20, 23, 26, 0.82);
+    --border-subtle: rgba(255, 255, 255, 0.1);
+    --border-strong: rgba(255, 255, 255, 0.18);
+    --text-primary: #f2f4f5;
+    --text-secondary: #9aa3ab;
+    --accent: #6ec49c;
+    --accent-hover: #88d4b0;
+    --accent-soft: rgba(110, 196, 156, 0.14);
+    --accent-border: rgba(110, 196, 156, 0.42);
+    --accent-bar: rgba(110, 196, 156, 0.68);
+    --accent-foreground: #0b1510;
+    --danger: #e06c75;
+    --danger-soft: rgba(224, 108, 117, 0.14);
+    --danger-border: rgba(224, 108, 117, 0.45);
+    --danger-bar: rgba(224, 108, 117, 0.62);
+    --danger-foreground: #19090b;
+    --footer-bg: #172620;
+    --footer-text: #e6f4ed;
+    --footer-muted: rgba(230, 244, 237, 0.68);
+    --footer-border: rgba(230, 244, 237, 0.14);
+    --footer-watermark: rgba(110, 196, 156, 0.08);
+    --watermark-hero: rgba(242, 244, 245, 0.1);
+    --outline-stroke: rgba(242, 244, 245, 0.2);
+    --ring-track: rgba(255, 255, 255, 0.1);
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.28);
+    --shadow-nav: 0 12px 36px rgba(0, 0, 0, 0.45);
+    --media-scrim: rgba(12, 14, 16, 0.68);
+    --media-chip-bg: rgba(12, 14, 16, 0.8);
+    --media-chip-text: #f2f4f5;
+    --scrollbar-track: #0c0e10;
+    --scrollbar-thumb: rgba(242, 244, 245, 0.18);
+  }
+
+  html {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+    overflow-x: clip;
+    transition: background-color 220ms ease, color 220ms ease;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    overflow-x: clip;
+    margin: 0;
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: var(--accent-foreground);
+  }
+
+  /* Theme-aware Scrollbars */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--accent);
+  }
+}
+
+/* Editorial Display Typography */
+.display-divider {
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  font-size: clamp(3.2rem, 11.5vw, 10.5rem);
+  line-height: 0.88;
+  text-transform: uppercase;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.card-surface {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+}
+
+.outline-numeral {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--outline-stroke);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+
+/* Infinite Marquee */
+@keyframes metryx-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-metryx-marquee {
+  display: flex;
+  width: max-content;
+  animation: metryx-marquee 26s linear infinite;
+  will-change: transform;
+}
+
+.animate-metryx-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Custom Range Input (Muted Sage Accent) */
+input[type='range'].metryx-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: var(--border-strong);
+  height: 4px;
+  border-radius: 9999px;
+  outline: none;
+}
+
+input[type='range'].metryx-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  background: var(--accent);
+  cursor: pointer;
+  border: 1px solid var(--bg-surface);
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+input[type='range'].metryx-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.18);
+  background: var(--accent-hover);
+}
+
+input[type='range'].metryx-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  background: var(--accent);
+  cursor: pointer;
+  border: 1px solid var(--bg-surface);
+}
+
+/* Scanner Laser Sweep Animation */
+@keyframes scan-beam {
+  0% {
+    transform: translateY(0%);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translateY(100%);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0%);
+    opacity: 0.85;
+  }
+}
+
+.animate-scan-beam {
+  animation: scan-beam 2.2s ease-in-out infinite;
+}
+
+/* Hide scrollbars utility for pill bars */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  .animate-metryx-marquee,
+  .animate-scan-beam {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}
